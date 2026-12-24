@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Run core logic tests
+        run: node tests/core.test.js
+
+      # Compile check only. Release APKs on the Releases page are signed
+      # locally with the release key so updates keep the same signature.
+      - name: Build APK (compile check, throwaway key)
+        env:
+          KEYSTORE: ${{ runner.temp }}/ci.keystore
+          KEYSTORE_PASSWORD: ci-only-password
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          ./build.sh
