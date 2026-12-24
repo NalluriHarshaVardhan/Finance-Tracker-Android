@@ -28,6 +28,6 @@ jobs:
           KEYSTORE: ${{ runner.temp }}/ci.keystore
           KEYSTORE_PASSWORD: ci-only-password
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
           ./build.sh
