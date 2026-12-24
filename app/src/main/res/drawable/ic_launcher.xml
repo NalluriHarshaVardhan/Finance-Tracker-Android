@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Rounded-square background -->
+    <path
+        android:fillColor="#0B3A4D"
+        android:pathData="M0,24 Q0,0 24,0 L84,0 Q108,0 108,24 L108,84 Q108,108 84,108 L24,108 Q0,108 0,84 Z"/>
+    <!-- Accent circle -->
+    <path
+        android:fillColor="#22C58B"
+        android:pathData="M84,6 a20,20 0 1,0 0.01,0 Z"/>
+    <!-- Rising bars -->
+    <path android:fillColor="#FFFFFF" android:pathData="M24,84 L24,62 L36,62 L36,84 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M42,84 L42,48 L54,48 L54,84 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M60,84 L60,34 L72,34 L72,84 Z"/>
+</vector>
