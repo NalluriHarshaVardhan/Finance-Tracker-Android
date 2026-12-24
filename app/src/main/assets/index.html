@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finance Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="app-title">Finance Tracker</div>
+    <div class="app-subtitle" id="headerSubtitle">Your money, on your phone</div>
+  </div>
+  <div class="month-switch">
+    <button id="prevMonth" aria-label="Previous month">‹</button>
+    <span id="monthLabel"></span>
+    <button id="nextMonth" aria-label="Next month">›</button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<button id="fab" aria-label="Add transaction">+</button>
+
+<nav class="bottom-nav">
+  <button data-nav="home" class="active"><span>⌂</span>Home</button>
+  <button data-nav="txns"><span>≣</span>Records</button>
+  <button data-nav="budgets"><span>◎</span>Budgets</button>
+  <button data-nav="reports"><span>▥</span>Reports</button>
+  <button data-nav="more"><span>•••</span>More</button>
+</nav>
+
+<div id="sheetBackdrop" class="backdrop hidden">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button id="sheetClose" aria-label="Close">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+
+<script src="app.js"></script>
+</body>
+</html>
