@@ -23,11 +23,18 @@ jobs:
 
       # Compile check only. Release APKs on the Releases page are signed
       # locally with the release key so updates keep the same signature.
+      # Note: bash build.sh (not ./build.sh) — web uploads lose the exec bit.
       - name: Build APK (compile check, throwaway key)
         env:
           KEYSTORE: ${{ runner.temp }}/ci.keystore
           KEYSTORE_PASSWORD: ci-only-password
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
-          ./build.sh
+          set -x
+          echo "JAVA_HOME=$JAVA_HOME"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+          if [ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" ] || [ ! -d "$ANDROID_HOME/build-tools/34.0.0" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          fi
+          bash build.sh
